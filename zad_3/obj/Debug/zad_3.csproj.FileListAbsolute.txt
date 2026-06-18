@@ -1,0 +1,15 @@
+C:\grachev\zad_3\bin\Debug\zad_3.exe.config
+C:\grachev\zad_3\bin\Debug\zad_3.exe
+C:\grachev\zad_3\bin\Debug\zad_3.pdb
+C:\grachev\zad_3\obj\Debug\zad_3.csproj.AssemblyReference.cache
+C:\grachev\zad_3\obj\Debug\MainWindow.g.cs
+C:\grachev\zad_3\obj\Debug\App.g.cs
+C:\grachev\zad_3\obj\Debug\zad_3_MarkupCompile.cache
+C:\grachev\zad_3\obj\Debug\zad_3_MarkupCompile.lref
+C:\grachev\zad_3\obj\Debug\MainWindow.baml
+C:\grachev\zad_3\obj\Debug\zad_3.g.resources
+C:\grachev\zad_3\obj\Debug\zad_3.Properties.Resources.resources
+C:\grachev\zad_3\obj\Debug\zad_3.csproj.GenerateResource.cache
+C:\grachev\zad_3\obj\Debug\zad_3.csproj.CoreCompileInputs.cache
+C:\grachev\zad_3\obj\Debug\zad_3.exe
+C:\grachev\zad_3\obj\Debug\zad_3.pdb

@@ -1,0 +1,50 @@
+﻿<Window x:Class="zad_3.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:zad_3"
+        mc:Ignorable="d"
+        Title="Демонстрация: Машины (Вариант 8)" Height="600" Width="900">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <!--Панель ввода -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBox x:Name="TxtModel" Width="100" Margin="5" Text="Toyota"/>
+            <TextBox x:Name="TxtColor" Width="80" Margin="5" Text="Red"/>
+            <TextBox x:Name="TxtMileage" Width="80" Margin="5" Text="150000"/>
+            <TextBox x:Name="TxtFuel" Width="80" Margin="5" Text="8.5"/>
+            <Button Content="Добавить Базовую" Click="AddBaseCar_Click" Margin="5"/>
+            <TextBox x:Name="TxtYear" Width="60" Margin="5" Text="2020"/>
+            <Button Content="Добавить Потомка" Click="AddDerivedCar_Click" Margin="5" Background="LightGreen"/>
+            <Button Content="Удалить выбранную" Click="RemoveSelected_Click" Margin="5" Background="LightCoral"/>
+        </StackPanel>
+        <!--Таблица (Привязка к ObservableCollection) -->
+        <DataGrid Grid.Row="1" x:Name="DgCars" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,0,0,10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Тип" Binding="{Binding GetType.Name}"/>
+                <DataGridTextColumn Header="Модель" Binding="{Binding Model}"/>
+                <DataGridTextColumn Header="Цвет" Binding="{Binding Color}"/>
+                <DataGridTextColumn Header="Пробег" Binding="{Binding Mileage}"/>
+                <DataGridTextColumn Header="Расход на 100 км." Binding="{Binding FuelConsumption}"/>
+                <DataGridTextColumn Header="Год (если потомок)" Binding="{Binding YearOfManufacture, FallbackValue=-}"/>
+                <DataGridTextColumn Header="Рассчитанное Q / Qp" Binding="{Binding CalculateQ}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <!--Кнопки LINQ -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="LINQ: Среднее Q" Click="LinqAverage_Click" Margin="5"/>
+            <Button Content="LINQ: Топ-3 по Q" Click="LinqTop3_Click" Margin="5"/>
+            <Button Content="LINQ: Новые потомки (>= 2015)" Click="LinqModern_Click" Margin="5"/>
+            <Button Content="LINQ: Удалить по модели (Toyota)" Click="LinqRemoveByModel_Click" Margin="5"/>
+        </StackPanel>
+        <!--Вывод результатов -->
+        <TextBox Grid.Row="3" x:Name="TxtOutput" Height="100" IsReadOnly="True" VerticalScrollBarVisibility="Auto"
+        Background="LightYellow" FontFamily="Consolas"/>
+    </Grid>
+</Window>
